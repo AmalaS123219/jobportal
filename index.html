@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobPortal — Find Your Dream Job</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"
+          ><i class="fa-solid fa-briefcase me-2"></i>JobHere</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="nav" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="company-profile.html">Companies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item d-none d-lg-block">
+              <a class="btn btn-primary ms-lg-2" href="#searchBox">Find Jobs</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero / Banner -->
+    <header class="hero d-flex align-items-center text-white">
+      <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 text-center">
+            <h1 class="display-5 fw-bold mb-3">Search. Apply. Get Hired.</h1>
+            <p class="lead opacity-75 mb-4">
+              Explore thousands of jobs across top companies —but crafted just
+              for your portfolio.
+            </p>
+
+            <!-- Search Box -->
+            <form
+              id="searchBox"
+              class="row g-2 g-md-3 justify-content-center"
+              onsubmit="return false;"
+            >
+              <div class="col-12 col-md-4">
+                <input
+                  id="keyword"
+                  type="text"
+                  class="form-control form-control-lg"
+                  placeholder="Job title or keyword"
+                />
+              </div>
+              <div class="col-6 col-md-3">
+                <input
+                  id="location"
+                  type="text"
+                  class="form-control form-control-lg"
+                  placeholder="Location"
+                />
+              </div>
+              <div class="col-6 col-md-3">
+                <select id="category" class="form-select form-select-lg">
+                  <option value="">All Categories</option>
+                  <option>IT & Software</option>
+                  <option>Design</option>
+                  <option>Marketing</option>
+                  <option>Sales</option>
+                  <option>HR</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2 d-grid">
+                <button id="searchBtn" class="btn btn-warning btn-lg">
+                  <i class="fa-solid fa-magnifying-glass me-2"></i>Search
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Popular Categories -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4" data-aos="fade-up">Popular Categories</h2>
+        <div class="row g-4" data-aos="fade-right">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-laptop-code"></i>
+              <h6>IT & Software</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-pen-ruler"></i>
+              <h6>Design</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-bullhorn"></i>
+              <h6>Marketing</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-handshake-angle"></i>
+              <h6>Sales</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-users"></i>
+              <h6>HR</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="category-card text-center">
+              <i class="fa-solid fa-coins"></i>
+              <h6>Finance</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters + Job Results -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Filters -->
+          <aside class="col-lg-3" data-aos="fade-right">
+            <div class="card shadow-sm">
+              <div class="card-header bg-white fw-semibold">Filters</div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label">Experience</label>
+                  <select id="expFilter" class="form-select">
+                    <option value="">Any</option>
+                    <option value="0-1">0–1 years</option>
+                    <option value="1-3">1–3 years</option>
+                    <option value="3-5">3–5 years</option>
+                    <option value="5+">5+ years</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Job Type</label>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="Full Time"
+                      id="typeFull"
+                    />
+                    <label class="form-check-label" for="typeFull"
+                      >Full Time</label
+                    >
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="Part Time"
+                      id="typePart"
+                    />
+                    <label class="form-check-label" for="typePart"
+                      >Part Time</label
+                    >
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="Remote"
+                      id="typeRemote"
+                    />
+                    <label class="form-check-label" for="typeRemote"
+                      >Remote</label
+                    >
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Salary (Annual)</label>
+                  <input
+                    type="range"
+                    class="form-range"
+                    id="salaryRange"
+                    min="200000"
+                    max="3000000"
+                    step="50000"
+                  />
+                  <small class="text-muted d-block"
+                    >Up to: <span id="salaryVal"></span
+                  ></small>
+                </div>
+                <button
+                  id="clearFilters"
+                  class="btn btn-outline-secondary w-100"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Results -->
+          <div class="col-lg-9" data-aos="fade-left">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h5 mb-0">
+                Jobs <span class="text-muted" id="jobCount">(0)</span>
+              </h3>
+              <select id="sortSelect" class="form-select w-auto">
+                <option value="newest">Newest</option>
+                <option value="salaryHigh">Salary: High to Low</option>
+                <option value="salaryLow">Salary: Low to High</option>
+              </select>
+            </div>
+            <div id="jobsContainer" class="row g-4">
+              <!-- Job cards injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+      <div class="container" data-aos="zoom-in">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 text-center p-4 shadow-sm">
+              <i class="fa-solid fa-user-check fa-2x mb-3"></i>
+              <p class="mb-0">
+                “Found my dream role in 2 weeks. Smooth and fast!”
+              </p>
+              <small class="text-muted">— Priya, UI Designer</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 text-center p-4 shadow-sm">
+              <i class="fa-solid fa-rocket fa-2x mb-3"></i>
+              <p class="mb-0">
+                “Great filters and quick apply saved tons of time.”
+              </p>
+              <small class="text-muted">— Arjun, Frontend Dev</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 text-center p-4 shadow-sm">
+              <i class="fa-solid fa-building fa-2x mb-3"></i>
+              <p class="mb-0">“Perfect for showcasing company profiles.”</p>
+              <small class="text-muted">— HR at PixelWorks</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fa-solid fa-briefcase me-2"></i>JobHere</h5>
+            <p class="small text-white-50">
+              A clean front-end job portal template built with Bootstrap 5, AOS,
+              and vanilla JS.
+            </p>
+          </div>
+          <div class="col-md-3">
+            <h6>Links</h6>
+            <ul class="list-unstyled small">
+              <li>
+                <a class="text-white-50 text-decoration-none" href="index.html"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  class="text-white-50 text-decoration-none"
+                  href="company-profile.html"
+                  >Companies</a
+                >
+              </li>
+              <li>
+                <a
+                  class="text-white-50 text-decoration-none"
+                  href="contact.html"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h6>Follow</h6>
+            <div class="d-flex gap-3">
+              <a class="text-white-50" href="#"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+              <a class="text-white-50" href="#"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+              <a class="text-white-50" href="#"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center small mt-3">&copy; 2025 JobHere</div>
+      </div>
+    </footer>
+
+    <!-- Quick Apply Modal -->
+    <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Quick Apply</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="quickApplyForm">
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" id="qaName" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="qaEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Resume (URL)</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="qaResume"
+                  placeholder="Link to your resume"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea
+                  class="form-control"
+                  id="qaMessage"
+                  rows="3"
+                ></textarea>
+              </div>
+              <button class="btn btn-primary w-100" type="submit">
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

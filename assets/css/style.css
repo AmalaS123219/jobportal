@@ -1,0 +1,59 @@
+/* Base */
+:root{
+  --radius: 1.25rem;
+}
+body {
+  scroll-behavior: smooth;
+}
+.pt-6 { padding-top: 6rem; } /* for fixed navbar offset */
+.hero {
+  min-height: 70vh;
+  padding-top: 6rem;
+  position: relative;
+  background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+  overflow: hidden;
+}
+.hero-overlay{
+  position:absolute; inset:0;
+  background: radial-gradient(80% 60% at 50% 40%, rgba(255,255,255,0.08), transparent 60%);
+  pointer-events:none;
+}
+.category-card{
+  border: 1px solid blue;
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+  background: #fff;
+}
+.category-card i{ font-size: 1.6rem; margin-bottom: .5rem; }
+.category-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,.07);
+}
+
+.company-hero{
+  margin-top: 4.5rem;
+}
+.company-logo{
+  width: 64px; height: 64px; background:#eef2ff; color:#4f46e5;
+  border: 1px solid #e5e7eb;
+}
+
+/* Job cards */
+.job-card{
+  border-radius: var(--radius);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.job-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.25rem rgba(0,0,0,.08) !important;
+}
+
+/* Utilities */
+.badge-gradient{
+  background: linear-gradient(90deg, #0d6efd, #6f42c1);
+  color:#fff;
+}
+
+/* Footer */
+footer a:hover { text-decoration: underline; }
